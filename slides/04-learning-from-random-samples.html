@@ -1279,7 +1279,7 @@ T_{(n)} = h_{(n)}(X_1, X_2, \ldots, X_n),
 .reveal .sampling-code pre code { font-size: 0.65em !important; }
 </style>
 <div class="sampling-code">
-<div id="545fa861" class="cell" data-execution_count="3">
+<div id="bf01d74e" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href aria-hidden="true" tabindex="-1"></a>pop_draws <span class="op">=</span> <span class="kw">lambda</span> size: rng.exponential(size<span class="op">=</span>size)     <span class="co"># E[X]=1, V[X]=1</span></span>
 <span id="cb1-2"><a href aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">4.5</span>))</span>
@@ -1378,7 +1378,7 @@ display:block!important;
 </section>
 <section id="the-wlln-in-code" class="slide level2 smaller">
 <h2>The WLLN in code</h2>
-<div id="d2765d8f" class="cell" data-execution_count="4">
+<div id="e9af2fbc" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">10_000</span></span>
 <span id="cb2-2"><a href aria-hidden="true" tabindex="-1"></a>flips <span class="op">=</span> rng.integers(<span class="dv">0</span>, <span class="dv">2</span>, size<span class="op">=</span>(<span class="dv">5</span>, n))</span>
 <span id="cb2-3"><a href aria-hidden="true" tabindex="-1"></a>running <span class="op">=</span> np.cumsum(flips, axis<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> np.arange(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>)</span>
@@ -1571,7 +1571,7 @@ display:block!important;
 </section>
 <section id="plug-in-vs.-unbiased-variance-in-code" class="slide level2">
 <h2>Plug-in vs. unbiased variance in code</h2>
-<div id="ca18134c" class="cell" data-execution_count="5">
+<div id="567150d2" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href aria-hidden="true" tabindex="-1"></a>draws <span class="op">=</span> pop_draws((<span class="dv">200_000</span>, <span class="dv">5</span>))                        <span class="co"># n = 5, V[X] = 1</span></span>
 <span id="cb3-2"><a href aria-hidden="true" tabindex="-1"></a>plug_in <span class="op">=</span> draws.var(axis<span class="op">=</span><span class="dv">1</span>)                            <span class="co"># /n</span></span>
 <span id="cb3-3"><a href aria-hidden="true" tabindex="-1"></a>unbiased <span class="op">=</span> draws.var(axis<span class="op">=</span><span class="dv">1</span>, ddof<span class="op">=</span><span class="dv">1</span>)                   <span class="co"># /(n-1)</span></span>
@@ -1690,7 +1690,7 @@ with finite variance.
 </section>
 <section id="clt-across-shapes" class="slide level2">
 <h2>CLT across shapes</h2>
-<div id="4ebab3fa" class="cell" data-execution_count="7">
+<div id="46e6bdee" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Show simulation code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href aria-hidden="true" tabindex="-1"></a>gens <span class="op">=</span> {<span class="st">&#39;uniform&#39;</span>: <span class="kw">lambda</span> s: rng.random(s),</span>
@@ -1834,7 +1834,7 @@ display:block!important;
 </div>
 </div>
 </div>
-<div id="600a6418" class="cell" data-execution_count="8">
+<div id="2a2f0516" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Show simulation code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href aria-hidden="true" tabindex="-1"></a>x_grid <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">300</span>)</span>
@@ -1948,7 +1948,7 @@ display:block!important;
 </section>
 <section id="kernel-density-estimation-1" class="slide level2">
 <h2>Kernel density estimation</h2>
-<video controls preload="metadata" width="800" data-external="1" src="../images/kde-explained.mp4">
+<video controls preload="metadata" width="800" data-external="1" src="https://github.com/stoffprof/kde-lab/raw/refs/heads/main/kde-video/kde-explained.mp4">
 </video>
 <ul>
 <li>Experiment at <a href="https://www.stoffprof.com/kde-lab/" target="_blank">KDE Lab</a></li>
@@ -1956,7 +1956,7 @@ display:block!important;
 </section>
 <section id="bandwidth-matters" class="slide level2">
 <h2>Bandwidth matters</h2>
-<div id="23eb7e4a" class="cell" data-execution_count="9">
+<div id="c6d89968" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.concatenate([rng.standard_normal(<span class="dv">300</span>), rng.normal(<span class="dv">4</span>, <span class="fl">0.7</span>, <span class="dv">200</span>)])</span>
 <span id="cb7-2"><a href aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">300</span>)</span>
 <span id="cb7-3"><a href aria-hidden="true" tabindex="-1"></a></span>
@@ -2056,7 +2056,7 @@ CI_{.95}(\mu) = \left(\bar{X} - 1.96\,\hat{\sigma}[\bar{X}],\;
 </div>
 </div>
 </div>
-<div id="92a29ee2" class="cell" data-execution_count="11">
+<div id="5200195a" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> rng.exponential(size<span class="op">=</span><span class="dv">200</span>)                 <span class="co"># one sample; true mean = 1</span></span>
 <span id="cb8-2"><a href aria-hidden="true" tabindex="-1"></a>se <span class="op">=</span> x.std(ddof<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> np.sqrt(x.size)</span>
 <span id="cb8-3"><a href aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&#39;mean = </span><span class="sc">{</span>x<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">,  95% CI = (</span><span class="sc">{</span>x<span class="sc">.</span>mean() <span class="op">-</span> <span class="fl">1.96</span><span class="op">*</span>se<span class="sc">:.3f}</span><span class="ss">, &#39;</span></span>
@@ -2094,7 +2094,7 @@ CI_{.95}(\mu) = \left(\bar{X} - 1.96\,\hat{\sigma}[\bar{X}],\;
 <section id="simulating-cis" class="slide level2">
 <h2>Simulating CIs</h2>
 <div class="ci-code-smaller">
-<div id="d4414692" class="cell" data-execution_count="12">
+<div id="26871ad1" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Show simulation code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href aria-hidden="true" tabindex="-1"></a>n, reps <span class="op">=</span> <span class="dv">50</span>, <span class="dv">100</span></span>
@@ -2153,7 +2153,7 @@ display:block!important;
 </section>
 <section id="coverage-quantified" class="slide level2">
 <h2>Coverage, quantified</h2>
-<div id="330dd33a" class="cell" data-execution_count="13">
+<div id="a55b6270" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> coverage(gen, n, reps<span class="op">=</span><span class="dv">100_000</span>, z<span class="op">=</span><span class="fl">1.96</span>):</span>
 <span id="cb11-2"><a href aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> gen((reps, n))</span>
 <span id="cb11-3"><a href aria-hidden="true" tabindex="-1"></a>    m, s <span class="op">=</span> d.mean(axis<span class="op">=</span><span class="dv">1</span>), d.std(axis<span class="op">=</span><span class="dv">1</span>, ddof<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> np.sqrt(n)</span>
